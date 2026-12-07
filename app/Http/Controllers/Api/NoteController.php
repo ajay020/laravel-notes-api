@@ -11,7 +11,30 @@ class NoteController extends Controller
 {
     public function index(Request $request)
     {
-        $notes = $request->user()->notes()->get();
+        $query = $request->user()->notes()->with('user');
+
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('content', 'like', "%{$search}%");
+            });
+        }
+
+        $sort = $request->query('sort', 'latest');
+
+        if (!in_array($sort, ['latest', 'oldest'])) {
+            return response()->json([
+                'message' => 'Invalid sort parameter.',
+            ], 422);
+        }
+
+        $query = $sort === 'oldest'
+            ? $query->oldest()
+            : $query->latest();
+
+        $notes = $query->paginate(10);
 
         return NoteResource::collection($notes);
     }
