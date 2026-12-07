@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreNoteRequest;
+use App\Http\Requests\UpdateNoteRequest;
 use App\Http\Resources\NoteResource;
 use Illuminate\Http\Request;
 use App\Models\Note;
@@ -39,12 +41,9 @@ class NoteController extends Controller
         return NoteResource::collection($notes);
     }
 
-    public function store(Request $request)
+    public function store(StoreNoteRequest $request)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'content' => ['required', 'string'],
-        ]);
+        $validated = $request->validated();
 
         $note = $request->user()->notes()->create($validated);
 
@@ -58,14 +57,11 @@ class NoteController extends Controller
         return new NoteResource($note);
     }
 
-    public function update(Request $request, Note $note)
+    public function update(UpdateNoteRequest $request, Note $note)
     {
         $this->authorize('update', $note);
 
-        $validated = $request->validate([
-            'title' => ['sometimes', 'required', 'string', 'max:255'],
-            'content' => ['sometimes', 'required', 'string'],
-        ]);
+        $validated = $request->validated();
 
         $note->update($validated);
 
