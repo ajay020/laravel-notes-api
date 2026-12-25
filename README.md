@@ -46,3 +46,63 @@ All endpoints are prefixed with `/api`.
 | GET | `/notes/{id}` | Retrieve a specific note | Yes |
 | PUT | `/notes/{id}` | Update a note | Yes |
 | DELETE | `/notes/{id}` | Delete a note | Yes |
+
+
+## Installation and Setup
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- PHP
+- Composer
+- MySQL
+- Laravel
+- Git
+
+### Steps
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/ajay020/laravel-notes-api.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd laravel-notes-api
+```
+
+3. Install dependencies:
+
+```bash
+composer install
+```
+
+4. Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+5. Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+6. Configure your database credentials in the `.env` file.
+
+7. Run database migrations:
+
+```bash
+php artisan migrate
+```
+
+8. Start the development server:
+
+```bash
+php artisan serve
+```
+
