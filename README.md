@@ -4,7 +4,6 @@ The Notes API is a RESTful API built with Laravel that allows registered users t
 
 The API uses Laravel Sanctum for authentication and ensures that users can access and manage only their own notes.
 
-
 ## Authentication
 
 This API uses Laravel Sanctum for token-based authentication.
@@ -23,30 +22,28 @@ Accept: application/json
 
 When a user logs out, their current access token is revoked, preventing it from being used for subsequent authenticated requests.
 
-
 ## API Endpoints
 
 All endpoints are prefixed with `/api`.
 
 ### Authentication
 
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| POST | `/register` | Register a new user | No |
-| POST | `/login` | Log in a user | No |
-| POST | `/logout` | Log out the current user | Yes |
-| GET | `/user` | Get authenticated user details | Yes |
+| Method | Endpoint    | Description                    | Authentication |
+| ------ | ----------- | ------------------------------ | -------------- |
+| POST   | `/register` | Register a new user            | No             |
+| POST   | `/login`    | Log in a user                  | No             |
+| POST   | `/logout`   | Log out the current user       | Yes            |
+| GET    | `/user`     | Get authenticated user details | Yes            |
 
 ### Notes
 
-| Method | Endpoint | Description | Authentication |
-|---|---|---|---|
-| GET | `/notes` | Retrieve notes | Yes |
-| POST | `/notes` | Create a note | Yes |
-| GET | `/notes/{id}` | Retrieve a specific note | Yes |
-| PUT | `/notes/{id}` | Update a note | Yes |
-| DELETE | `/notes/{id}` | Delete a note | Yes |
-
+| Method | Endpoint      | Description              | Authentication |
+| ------ | ------------- | ------------------------ | -------------- |
+| GET    | `/notes`      | Retrieve notes           | Yes            |
+| POST   | `/notes`      | Create a note            | Yes            |
+| GET    | `/notes/{id}` | Retrieve a specific note | Yes            |
+| PUT    | `/notes/{id}` | Update a note            | Yes            |
+| DELETE | `/notes/{id}` | Delete a note            | Yes            |
 
 ## Installation and Setup
 
@@ -118,3 +115,90 @@ php artisan serve
 - Validate incoming requests using Laravel Form Requests.
 - Return structured JSON responses using API Resources.
 - Automated feature tests for authentication, validation, and authorization.
+
+## Sample API Requests
+
+### 1. Register a User
+
+**POST** `/api/register`
+
+Request body:
+
+```json
+{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password",
+    "password_confirmation": "password"
+}
+```
+
+### 2. Login
+
+**POST** `/api/login`
+
+Request body:
+
+```json
+{
+    "email": "john@example.com",
+    "password": "password"
+}
+```
+
+The API returns an authentication token upon successful login.
+
+### 3. Create a Note
+
+**POST** `/api/notes`
+
+Headers:
+
+```http
+Authorization: Bearer YOUR_AUTH_TOKEN
+Accept: application/json
+```
+
+Request body:
+
+```json
+{
+    "title": "My First Note",
+    "content": "This is my first note."
+}
+```
+
+### 4. Retrieve Notes
+
+**GET** `/api/notes`
+
+Headers:
+
+```http
+Authorization: Bearer YOUR_AUTH_TOKEN
+Accept: application/json
+```
+
+### 5. Update a Note
+
+**PUT** `/api/notes/{id}`
+
+Request body:
+
+```json
+{
+    "title": "Updated Note",
+    "content": "Updated note content."
+}
+```
+
+### 6. Delete a Note
+
+**DELETE** `/api/notes/{id}`
+
+Headers:
+
+```http
+Authorization: Bearer YOUR_AUTH_TOKEN
+Accept: application/json
+```
