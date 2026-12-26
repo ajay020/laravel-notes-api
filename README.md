@@ -106,3 +106,15 @@ php artisan migrate
 php artisan serve
 ```
 
+## Features
+
+- User registration and login.
+- Token-based authentication using Laravel Sanctum.
+- Create, retrieve, update, and delete notes.
+- Retrieve only notes belonging to the authenticated user.
+- Filter notes using supported query parameters.
+- Sort notes by creation date (latest or oldest).
+- Paginate notes to manage large result sets.
+- Validate incoming requests using Laravel Form Requests.
+- Return structured JSON responses using API Resources.
+- Automated feature tests for authentication, validation, and authorization.
