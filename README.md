@@ -4,6 +4,19 @@ The Notes API is a RESTful API built with Laravel that allows registered users t
 
 The API uses Laravel Sanctum for authentication and ensures that users can access and manage only their own notes.
 
+## Features
+
+- User registration and login.
+- Token-based authentication using Laravel Sanctum.
+- Create, retrieve, update, and delete notes.
+- Retrieve only notes belonging to the authenticated user.
+- Filter notes using supported query parameters.
+- Sort notes by creation date (latest or oldest).
+- Paginate notes to manage large result sets.
+- Validate incoming requests using Laravel Form Requests.
+- Return structured JSON responses using API Resources.
+- Automated feature tests for authentication, validation, and authorization.
+
 ## Authentication
 
 This API uses Laravel Sanctum for token-based authentication.
@@ -54,7 +67,6 @@ Make sure you have the following installed:
 - PHP
 - Composer
 - MySQL
-- Laravel
 - Git
 
 ### Steps
@@ -103,18 +115,6 @@ php artisan migrate
 php artisan serve
 ```
 
-## Features
-
-- User registration and login.
-- Token-based authentication using Laravel Sanctum.
-- Create, retrieve, update, and delete notes.
-- Retrieve only notes belonging to the authenticated user.
-- Filter notes using supported query parameters.
-- Sort notes by creation date (latest or oldest).
-- Paginate notes to manage large result sets.
-- Validate incoming requests using Laravel Form Requests.
-- Return structured JSON responses using API Resources.
-- Automated feature tests for authentication, validation, and authorization.
 
 ## Sample API Requests
 
